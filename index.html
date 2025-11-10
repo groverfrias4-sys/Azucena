@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Mensaje Especial Para Ti</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart-container {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+        }
+
+        h1 {
+            color: #764ba2;
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        .message {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .ring-icon {
+            font-size: 60px;
+            margin: 20px 0;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .play-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(118, 75, 162, 0.4);
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+            margin-top: 20px;
+        }
+
+        .play-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(118, 75, 162, 0.5);
+        }
+
+        .play-button:active {
+            transform: translateY(-1px);
+        }
+
+        .audio-controls {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .audio-controls.visible {
+            display: block;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 20px;
+        }
+
+        .status {
+            margin-top: 15px;
+            color: #764ba2;
+            font-style: italic;
+            font-size: 14px;
+        }
+
+        .sparkles {
+            position: fixed;
+            pointer-events: none;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heart-container">💝</div>
+        <h1>Un Mensaje Especial Para Ti</h1>
+        <div class="message">
+            Este momento es único e irrepetible.<br>
+            He preparado algo especial que quiero compartir contigo...
+        </div>
+        
+        <div class="ring-icon">💍</div>
+        
+        <button class="play-button" id="playBtn" onclick="playAudio()">
+            ▶ Escuchar Mensaje
+        </button>
+        
+        <div class="audio-controls" id="audioControls">
+            <audio id="audioPlayer" controls>
+                <!-- INSTRUCCIONES PARA USAR TU AUDIO:
+                
+                OPCIÓN 1 - Subir a un servicio en línea (RECOMENDADO):
+                1. Sube tu audio a Google Drive, Dropbox, o cualquier servicio
+                2. Obtén el enlace directo del archivo
+                3. Reemplaza "TU_ENLACE_DE_AUDIO_AQUI" con tu enlace
+                
+                OPCIÓN 2 - Usar un servicio de audio:
+                - Soundcloud: Sube tu audio y usa el enlace de descarga
+                - Vocaroo: Graba directamente y copia el enlace
+                - WeTransfer: Sube y comparte el enlace
+                
+                Ejemplo de cómo debe quedar:
+                <source src="https://drive.google.com/uc?export=download&id=TU_ID_DE_ARCHIVO" type="audio/mpeg">
+                -->
+                <source src="azuu.mp3" type="audio/mpeg">
+                Tu navegador no soporta el elemento de audio.
+            </audio>
+            <div class="status" id="status"></div>
+        </div>
+        
+        <div class="footer">
+            Con todo mi amor 💕
+        </div>
+    </div>
+
+    <script>
+        let audioPlayer = document.getElementById('audioPlayer');
+        let playBtn = document.getElementById('playBtn');
+        let audioControls = document.getElementById('audioControls');
+        let status = document.getElementById('status');
+        let hasPlayed = false;
+
+        // Crear efecto de destellos
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkles';
+            sparkle.style.left = Math.random() * window.innerWidth + 'px';
+            sparkle.style.top = Math.random() * window.innerHeight + 'px';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 2000);
+        }
+
+        setInterval(createSparkle, 500);
+
+        // Función para reproducir audio
+        function playAudio() {
+            audioControls.classList.add('visible');
+            
+            audioPlayer.play().then(() => {
+                playBtn.textContent = '🎵 Reproduciendo...';
+                playBtn.style.background = 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)';
+                status.textContent = 'Reproduciendo tu mensaje especial...';
+                hasPlayed = true;
+            }).catch(err => {
+                console.error('Error al reproducir:', err);
+                status.textContent = 'Toca los controles de audio para escuchar';
+            });
+        }
+
+        // Intentar reproducción automática al cargar
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                if (!hasPlayed) {
+                    playAudio();
+                }
+            }, 500);
+        });
+
+        // Eventos del audio
+        audioPlayer.addEventListener('ended', () => {
+            playBtn.textContent = '🔄 Volver a Escuchar';
+            status.textContent = 'Mensaje completado ✨';
+        });
+
+        audioPlayer.addEventListener('pause', () => {
+            if (!audioPlayer.ended) {
+                status.textContent = 'Pausado';
+            }
+        });
+
+        audioPlayer.addEventListener('play', () => {
+            status.textContent = 'Reproduciendo...';
+        });
+    </script>
+</body>
+</html>
